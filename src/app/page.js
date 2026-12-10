@@ -164,10 +164,10 @@ export default function Home() {
 
           {/* Hero content */}
           <div className="relative z-10 py-5 lg:py-12">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D8E3EF] bg-white px-4 py-2 text-xs font-semibold text-[#344966]">
+            {/* <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D8E3EF] bg-white px-4 py-2 text-xs font-semibold text-[#344966]">
               <span className="size-2 rounded-full bg-emerald-500" />
               A platform powered by cooperatives
-            </div>
+            </div> */}
 
             <h2 className="max-w-xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#0D1821] sm:text-5xl xl:text-[54px]">
               Reliable Household & Community Services{" "}
