@@ -1,4 +1,5 @@
-
+import AccessibilityBar from "@/components/layout/accessibility-bar";
+import Navbar from "@/components/layout/navbar";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -71,114 +72,22 @@ const benefits = [
 export default function Home() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-
-      {/* Accessibility bar */}
-      <div className="bg-[#0D1821] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-xs">
-          <div className="flex items-center gap-4">
-            <a href="#main-content" className="hover:underline">
-              ♿ Skip to Main Content
-            </a>
-            <span className="text-white/30">|</span>
-            <span className="hidden sm:inline">Screen Reader Access</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <button aria-label="Decrease text size">A-</button>
-            <button aria-label="Default text size">A</button>
-            <button aria-label="Increase text size">A+</button>
-            <span className="text-white/30">|</span>
-            <button>◎ English⌄</button>
-            <a href="#footer">Help</a>
-          </div>
-        </div>
-      </div>
-
-      {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-[#D8E3EF] bg-white">
-        <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-5 px-5">
-
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            <div className="flex size-12 items-center justify-center rounded-full bg-[#E5EFFA] text-[#344966]">
-              <Users className="size-8" strokeWidth={2.5} />
-            </div>
-
-            <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-[#344966]">
-                SAHYOG
-              </h1>
-              <p className="text-[10px] font-semibold tracking-wide text-[#344966]">
-                COOPERATIVE GIG SERVICES PLATFORM
-              </p>
-            </div>
-          </Link>
-
-          <nav className="hidden items-center gap-8 lg:flex">
-            <Link href="/" className="border-b-[3px] border-primary py-3 text-sm font-bold text-primary">
-              Home
-            </Link>
-            <Link href="#services" className="text-sm font-semibold hover:text-primary">
-              Services⌄
-            </Link>
-            <Link href="#cooperatives" className="text-sm font-semibold hover:text-primary">
-              Cooperatives⌄
-            </Link>
-            <Link href="#workers" className="text-sm font-semibold hover:text-primary">
-              Workers⌄
-            </Link>
-            <Link href="#about" className="text-sm font-semibold hover:text-primary">
-              About
-            </Link>
-          </nav>
-
-          <div className="hidden items-center gap-3 sm:flex">
-            <Link
-              href="/login"
-              className="flex items-center gap-2 rounded-xl border border-[#344966] px-5 py-2.5 text-sm font-semibold text-[#344966] transition hover:bg-[#EAF2FA]"
-            >
-              <Users className="size-4" />
-              Login
-            </Link>
-
-            <Link
-              href="/register"
-              className="flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#A91F25]"
-            >
-              <ArrowUpRight className="size-4" />
-              Register
-            </Link>
-          </div>
-
-          <button className="rounded-lg p-2 hover:bg-[#EAF2FA] lg:hidden" aria-label="Open menu">
-            <Menu className="size-6" />
-          </button>
-        </div>
-      </header>
-
+      <AccessibilityBar />
+      <Navbar />
+      
       {/* Hero */}
-      <section
-        id="main-content"
-        className="overflow-hidden bg-[#F0F5FD]"
-      >
+      <section id="main-content" className="overflow-hidden bg-background">
         <div className="mx-auto grid max-w-7xl items-center gap-5 px-5 pt-12 lg:min-h-[440px] lg:grid-cols-[0.85fr_1.15fr] lg:pt-8">
-
           {/* Hero content */}
           <div className="relative z-10 py-5 lg:py-12">
-            {/* <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D8E3EF] bg-white px-4 py-2 text-xs font-semibold text-[#344966]">
-              <span className="size-2 rounded-full bg-emerald-500" />
-              A platform powered by cooperatives
-            </div> */}
-
-            <h2 className="max-w-xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#0D1821] sm:text-5xl xl:text-[54px]">
+            <h2 className="max-w-xl text-4xl font-extrabold leading-[1.12] tracking-tight text-foreground sm:text-5xl xl:text-[54px]">
               Reliable Household & Community Services{" "}
-              <span className="text-[#C1292E]">
-                through Cooperatives
-              </span>
+              <span className="text-primary">through Cooperatives</span>
             </h2>
 
-            <div className="mt-6 h-1.5 w-16 rounded-full bg-[#C1292E]" />
+            <div className="mt-6 h-1.5 w-16 rounded-full bg-primary" />
 
-            <p className="mt-5 max-w-lg text-base leading-7 text-[#263D58] sm:text-lg">
+            <p className="mt-5 max-w-lg text-base leading-7 text-secondary-foreground sm:text-lg">
               Book trusted, verified services from local cooperative workers
               in your area.
             </p>
@@ -186,7 +95,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/services"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C1292E] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#A91F25]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90"
               >
                 <CalendarDays className="size-5" />
                 Book a Service
@@ -194,13 +103,13 @@ export default function Home() {
 
               <Link
                 href="#services"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#344966] bg-white px-6 py-3.5 text-sm font-bold text-[#344966] transition hover:bg-[#EAF2FA]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-secondary-foreground bg-card px-6 py-3.5 text-sm font-bold text-secondary-foreground transition hover:bg-accent"
               >
                 Explore Services
               </Link>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-5 text-sm font-medium text-[#344966]">
+            <div className="mt-7 flex flex-wrap gap-5 text-sm font-medium text-secondary-foreground">
               <span className="flex items-center gap-2">
                 <ShieldCheck className="size-4" />
                 Verified workers
@@ -212,7 +121,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Generated hero illustration */}
+          {/* Hero illustration */}
           <div className="relative flex min-h-[300px] items-end justify-center lg:min-h-[440px]">
             <Image
               src="/images/sahyog-workers.png"
@@ -230,7 +139,6 @@ export default function Home() {
       {/* Services */}
       <section id="services" className="bg-background px-5 py-14">
         <div className="mx-auto max-w-7xl">
-
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="mb-3 h-1 w-12 rounded-full bg-primary" />
@@ -258,17 +166,17 @@ export default function Home() {
                 <Link
                   href="/services"
                   key={service.name}
-                  className="group flex items-center gap-4 rounded-2xl border border-[#D8E3EF] bg-white p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+                  className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
                 >
-                  <div className="flex size-[68px] shrink-0 items-center justify-center rounded-2xl bg-[#B4CDED]/65 text-[#344966] transition group-hover:bg-[#B4CDED]">
+                  <div className="flex size-[68px] shrink-0 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground transition group-hover:bg-accent">
                     <Icon className="size-9" strokeWidth={2.2} />
                   </div>
 
                   <div>
-                    <h3 className="font-bold text-[#0D1821]">
+                    <h3 className="font-bold text-card-foreground">
                       {service.name}
                     </h3>
-                    <p className="mt-1 text-xs text-[#526477]">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       {service.description}
                     </p>
                   </div>
@@ -281,14 +189,13 @@ export default function Home() {
 
       {/* How it works */}
       <section className="px-5 pb-14">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#D8E3EF] bg-[#D7E7F8] p-7 md:p-9">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-border bg-secondary p-7 md:p-9">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_2fr] lg:items-center">
-
-            <div className="border-b border-[#344966]/30 pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
-              <h2 className="text-3xl font-extrabold tracking-tight text-[#0D1821]">
+            <div className="border-b border-secondary-foreground/30 pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
+              <h2 className="text-3xl font-extrabold tracking-tight text-foreground">
                 How It Works
               </h2>
-              <p className="mt-3 text-sm text-[#344966]">
+              <p className="mt-3 text-sm text-secondary-foreground">
                 Get your work done in three simple steps.
               </p>
             </div>
@@ -299,15 +206,15 @@ export default function Home() {
 
                 return (
                   <div key={step.number} className="flex items-start gap-4">
-                    <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white text-[#344966] shadow-sm">
+                    <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-card text-secondary-foreground shadow-sm">
                       <Icon className="size-7" />
                     </div>
 
                     <div>
-                      <h3 className="font-extrabold text-[#0D1821]">
+                      <h3 className="font-extrabold text-foreground">
                         {step.number} {step.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-6 text-[#344966]">
+                      <p className="mt-2 text-sm leading-6 text-secondary-foreground">
                         {step.description}
                       </p>
                     </div>
@@ -322,9 +229,8 @@ export default function Home() {
       {/* Benefits */}
       <section id="about" className="px-5 py-14">
         <div className="mx-auto max-w-7xl">
-
           <div className="mx-auto mb-10 max-w-2xl text-center">
-            <span className="rounded-full bg-[#D7E7F8] px-4 py-2 text-xs font-bold text-[#344966]">
+            <span className="rounded-full bg-secondary px-4 py-2 text-xs font-bold text-secondary-foreground">
               WHY SAHYOG?
             </span>
 
@@ -345,9 +251,9 @@ export default function Home() {
               return (
                 <div
                   key={benefit.title}
-                  className="rounded-2xl border border-[#D8E3EF] bg-white p-7 shadow-sm"
+                  className="rounded-2xl border border-border bg-card p-7 shadow-sm"
                 >
-                  <div className="mb-5 flex size-14 items-center justify-center rounded-2xl bg-[#B4CDED]/65 text-[#344966]">
+                  <div className="mb-5 flex size-14 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground">
                     <Icon className="size-7" />
                   </div>
 
@@ -367,12 +273,12 @@ export default function Home() {
 
       {/* Call to action */}
       <section className="px-5 pb-16">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-3xl bg-[#344966] px-8 py-12 text-center text-white md:flex-row md:px-14 md:text-left">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-3xl bg-secondary-foreground px-8 py-12 text-center text-primary-foreground md:flex-row md:px-14 md:text-left">
           <div>
             <h2 className="text-3xl font-extrabold">
               Need a helping hand?
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/80">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-primary-foreground/80">
               Discover reliable household and community services through
               your local cooperative.
             </p>
@@ -380,7 +286,7 @@ export default function Home() {
 
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#C1292E] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#A91F25]"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
           >
             Explore Services <ArrowRight className="size-4" />
           </Link>
@@ -388,12 +294,14 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer id="footer" className="bg-[#0D1821] px-5 py-12 text-white">
+      <footer
+        id="footer"
+        className="bg-foreground px-5 py-12 text-background"
+      >
         <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
-
           <div>
             <h2 className="text-2xl font-extrabold">SAHYOG</h2>
-            <p className="mt-3 max-w-xs text-sm leading-6 text-white/65">
+            <p className="mt-3 max-w-xs text-sm leading-6 text-background/65">
               A digital platform for household and community services
               through cooperatives.
             </p>
@@ -401,31 +309,43 @@ export default function Home() {
 
           <div>
             <h3 className="font-bold">Platform</h3>
-            <div className="mt-4 flex flex-col gap-3 text-sm text-white/65">
-              <Link href="#services" className="hover:text-white">Services</Link>
-              <Link href="#cooperatives" className="hover:text-white">Cooperatives</Link>
-              <Link href="#workers" className="hover:text-white">Workers</Link>
+            <div className="mt-4 flex flex-col gap-3 text-sm text-background/65">
+              <Link href="#services" className="hover:text-background">
+                Services
+              </Link>
+              <Link href="#cooperatives" className="hover:text-background">
+                Cooperatives
+              </Link>
+              <Link href="#workers" className="hover:text-background">
+                Workers
+              </Link>
             </div>
           </div>
 
           <div>
             <h3 className="font-bold">Quick Links</h3>
-            <div className="mt-4 flex flex-col gap-3 text-sm text-white/65">
-              <Link href="/login" className="hover:text-white">Login</Link>
-              <Link href="/register" className="hover:text-white">Register</Link>
-              <Link href="#about" className="hover:text-white">About Us</Link>
+            <div className="mt-4 flex flex-col gap-3 text-sm text-background/65">
+              <Link href="/login" className="hover:text-background">
+                Login
+              </Link>
+              <Link href="/register" className="hover:text-background">
+                Register
+              </Link>
+              <Link href="#about" className="hover:text-background">
+                About Us
+              </Link>
             </div>
           </div>
 
           <div>
             <h3 className="font-bold">Get in Touch</h3>
-            <p className="mt-4 text-sm leading-6 text-white/65">
+            <p className="mt-4 text-sm leading-6 text-background/65">
               Contact your cooperative administrator for assistance.
             </p>
           </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-7xl border-t border-white/15 pt-6 text-center text-xs text-white/50">
+        <div className="mx-auto mt-10 max-w-7xl border-t border-background/15 pt-6 text-center text-xs text-background/50">
           © 2026 SAHYOG. Cooperative Gig Services Platform.
         </div>
       </footer>
